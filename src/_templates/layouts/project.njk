@@ -24,7 +24,7 @@
       </div>
       <div class="pm-wrap">
         <a class="pm-crumb" href="/case-studies/"><span aria-hidden="true">&larr;</span> All case studies</a>
-        <p class="pm-eyebrow">{{ client }}{% if agency %} · {{ agency }}{% endif %}</p>
+        <p class="pm-eyebrow">{{ client }}{% if agency and agency != client %}, {{ agency }}{% endif %}</p>
         <h1>{% for line in title.split("\n") %}{{ line }}{% if not loop.last %}<br />{% endif %}{% endfor %}</h1>
         {% if subtitle %}<p class="pm-lede">{{ subtitle }}</p>{% endif %}
         {% if metric %}<div class="pm-hero-metric"><strong>{{ metric }}</strong><span>{{ metricLabel }}</span></div>{% endif %}
